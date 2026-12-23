@@ -638,6 +638,9 @@ async function runWeeklyReport() {
 }
 setTimeout(runReminders, 15000);
 setInterval(runReminders, 30 * 60 * 1000);
+/* Railway Serverless có thể tắt container khi vắng truy cập, nên setInterval không còn đảm bảo chạy đúng giờ.
+   Vì vậy cũng chạy một lần ngay sau mỗi lần khởi động (đã có dedupeKey theo tuần nên không tạo trùng). */
+setTimeout(runWeeklyReport, 30000);
 setInterval(runWeeklyReport, 6 * 60 * 60 * 1000); // kiểm tra mỗi 6h, tự tạo 1 lần/tuần
 
 /* ============================================================
